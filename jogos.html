@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SPIDGAMES • Jogos do Homem-Aranha</title>
+  <meta name="description" content="Catálogo moderno e estiloso com os jogos do Homem-Aranha. Cards com links oficiais (Steam, PlayStation, Xbox, Epic), filtros por série e animações JS." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <style>
+/* VARIÁVEIS DE CORES */
+:root{
+  --bg:#0a0a0a; --panel:#111116; --card:#1b1b25; --ink:#f0f0f0; --muted:#9ca5b3;
+  --accent:#e62429; --line:#222; --hover:#2a2a38;
+}
+
+/* RESET & BODY */
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; background:radial-gradient(1200px 700px at 70% -10%, #1a1a1a 0%, var(--bg) 55%) fixed; color:var(--ink);}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:1200px; margin:auto; padding:16px;}
+
+/* HEADER FIXO SUPERIOR */
+header1 {
+  position: fixed; top:0; width:100%; background:rgba(241, 238, 238, 0.95); display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; z-index:1000;
+}
+header1 .logi { color:var(--accent); font-size:1.5rem; font-weight:bold; }
+nav1 a { color:#fff; margin:0 1rem; text-decoration:none; transition:color 0.3s; }
+nav1 a:hover { color:var(--accent); }
+
+/* HEADER PRINCIPAL */
+header{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px); background:color-mix(in srgb, var(--panel) 82%, transparent); border-bottom:1px solid var(--line);}
+.brand{display:flex; align-items:center; gap:12px; padding:10px 4px;}
+.logo{width:40px; height:40px; border-radius:50%; background:radial-gradient(circle at 30% 30%, var(--accent) 0%, #b91e1e 65%, #6e0f0f 100%); box-shadow:0 0 24px #e6242922 inset, 0 2px 10px #0008; position:relative;}
+.logo::after{content:""; position:absolute; inset:10px 8px 14px; background:conic-gradient(from 0deg,#000 0 15%, transparent 15% 35%, #000 35% 65%, transparent 65% 85%, #000 85% 100%); clip-path:polygon(50% 15%, 88% 50%, 50% 85%, 12% 50%);}
+h1{font-size: clamp(20px, 3vw, 28px); margin:0;}
+.date{margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums;}
+
+/* CONTROLES */
+.controls{display:flex; gap:8px; flex-wrap:wrap; padding:10px 4px 14px;}
+.chip{display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 12px; color:#cfd5e0; cursor:pointer; user-select:none;}
+.chip[data-active="true"]{outline:2px solid var(--accent); color:var(--accent);}
+.search{display:flex; gap:8px; margin-left:auto;}
+.search input{height:40px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:#111; color:var(--ink); min-width:230px;}
+
+/* GRID & CARDS */
+.grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;}
+.card{background:linear-gradient(180deg,#161618,#1f1f22); border:1px solid var(--line); border-radius:18px; overflow:hidden; position:relative; transform:translateY(0); transition: transform .25s ease, box-shadow .25s ease;}
+.card:hover{transform: translateY(-6px); box-shadow:0 16px 44px rgba(46, 44, 44, 0.667);}
+.art{width:90%; height:380px; object-fit:cover; display:block; filter:saturate(.9) contrast(1.05);}
+.pad{padding:14px;}
+.kicker{font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:1.2px;}
+h3{margin:6px 0 8px;}
+.meta{display:flex; gap:10px; color:var(--muted); font-size:12px;}
+.btnrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#17171f; color:#d8deea; font-size:14px;}
+.btn:hover{background:var(--hover);}
+.tag{font-size:11px; background:#111; border:1px solid var(--line); padding:4px 8px; border-radius:999px; color:#cbd2dd;}
+
+/* ANIMAÇÕES */
+.fade{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+.fade.visible{opacity:1; transform:translateY(0);}
+.pulse{animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)}}
+.ticker{margin:12px 0 16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:8px 0; overflow:hidden;}
+.ticker-track{display:flex; gap:24px; white-space:nowrap; animation: slide 24s linear infinite;}
+@keyframes slide{from{transform:translateX(0)} to{transform:translateX(-50%);}}
+
+/* RESPONSIVO */
+@media (max-width: 980px){ .grid{grid-template-columns: 1fr 1fr;} }
+@media (max-width: 620px){ .grid{grid-template-columns: 1fr;} .search{width:100%;} .search input{flex:1;} }
+
+.art{height:400px; width:100%;}
+  </style>
+</head>
+<body>
+    
+<header1>
+  <h1 class="logi">HOMEM-ARANHA</h1>
+  <nav1>
+    <a href="index.html">Início</a>
+    <a href="filmes.html">Filmes</a>
+    <a href="personagens.html">Personagens</a>
+    
+    <a href="jogos.html">Jogos</a>
+  </nav1>
+</header1>
+
+<br><br><br><br><br>
+
+<header>
+  <div class="wrap brand" role="banner">
+    <div class="logo pulse" aria-hidden="true"></div>
+    <h1 aria-label="SPIDGAMES: Jogos do Homem-Aranha">SPIDGAMES</h1>
+    <span class="date" id="now"></span>
+  </div>
+  <div class="wrap controls" role="region" aria-label="Filtros e busca">
+    <div class="chip" data-filter="all" data-active="true">Todos</div>
+    <div class="chip" data-filter="ps4">PS4/PS5</div>
+    <div class="chip" data-filter="lego">LEGO</div>
+    <div class="chip" data-filter="others">Outros</div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="ticker" role="region" aria-label="Novidades de jogos">
+    <div class="ticker-track">
+      <span>🕷️ Marvel's Spider-Man é sucesso no PS4 •</span>
+      <span>🧩 LEGO Spider-Man traz aventuras divertidas •</span>
+      <span>🕵️ Spider-Man: Shattered Dimensions clássico aclamado •</span>
+      <span>🕸️ Spider-Man Remastered recebe DLCs incríveis •</span>
+      <span>🕷️ Marvel's Spider-Man é sucesso no PS4 •</span>
+      <span>🧩 LEGO Spider-Man traz aventuras divertidas •</span>
+    </div>
+  </div>
+
+  <section class="grid" id="list">
+    <!-- EXEMPLOS DE JOGOS -->
+
+
+
+  <!-- Spider-Man: Shattered Dimensions (2010) -->
+  <article class="card fade" data-tags="others">
+    <img class="art" src="shattereddimensions.jpg" alt="Spider-Man clássico em ação"/>
+    <div class="pad">
+      <div class="kicker">Outros</div>
+      <h3>Spider-Man: Shattered Dimensions</h3>
+      <p class="meta"><span>Action/Adventure</span><span>•</span><span>Beenox</span></p>
+      <div class="btnrow">
+        <a class="btn" target="_blank" href="https://store.steampowered.com/search/?term=Spider-Man%3A%20Shattered%20Dimensions">Steam</a>
+      </div>
+      <div class="tag">Múltiplas dimensões • Histórias diversas</div>
+    </div>
+  </article>
+
+  <!-- Spider-Man: Edge of Time (2011) -->
+  <article class="card fade" data-tags="others">
+    <img class="art" src="spiderman_edgeoftime.jpg" alt="Spider-Man Edge of Time"/>
+    <div class="pad">
+      <div class="kicker">Outros</div>
+      <h3>Spider-Man: Edge of Time</h3>
+      <p class="meta"><span>Action/Adventure</span><span>•</span><span>Beenox</span></p>
+      <div class="btnrow">
+        <a class="btn" target="_blank" href="https://store.steampowered.com/search/?term=Spider-Man%3A%20Edge%20of%20Time">Steam</a>
+      </div>
+      <div class="tag">Viagem no tempo • Duas versões do herói</div>
+    </div>
+  </article>
+
+    <article class="card fade" data-tags="others">
+      <img class="art" src="shattereddimensions.jpg" alt="Spider-Man clássico em ação"/>
+      <div class="pad">
+        <div class="kicker">Outros</div>
+        <h3>Spider-Man: Shattered Dimensions</h3>
+        <p class="meta"><span>Action/Adventure</span><span>•</span><span>Beenox</span></p>
+        <div class="btnrow">
+          <a class="btn" target="_blank" href="https://store.steampowered.com/search/?term=Spider-Man%3A%20Shattered%20Dimensions">Steam</a>
+        </div>
+        <div class="tag">Múltiplas dimensões • Histórias diversas</div>
+      </div>
+    </article>
+  </section>
+
+  <section style="margin:24px 0; background:linear-gradient(180deg,#111116,#0a0a0a); border:1px solid var(--line); border-radius:16px" class="fade" id="tips">
+    <div class="pad" style="padding:18px">
+      <h3 style="margin:0 0 6px">Dica rápida de performance</h3>
+      <p class="meta">No PC, priorize taxa de quadros: reduza sombras e efeitos antes de mexer em texturas.</p>
+    </div>
+  </section>
+
+  
+  <!-- The Amazing Spider-Man (2012) -->
+  <article class="card fade" data-tags="others">
+    <img class="art" src="amazing_spiderman.jpg" alt="The Amazing Spider-Man"/>
+    <div class="pad">
+      <div class="kicker">Outros</div>
+      <h3>The Amazing Spider-Man</h3>
+      <p class="meta"><span>Action/Adventure</span><span>•</span><span>Beenox</span></p>
+      <div class="btnrow">
+        <a class="btn" target="_blank" href="https://store.steampowered.com/search/?term=The%20Amazing%20Spider-Man">Steam</a>
+      </div>
+      <div class="tag">Baseado no filme • Cidade aberta</div>
+    </div>
+  </article>
+
+  <!-- The Amazing Spider-Man 2 (2014) -->
+  <article class="card fade" data-tags="others">
+    <img class="art" src="amazing_spiderman2.jpg" alt="The Amazing Spider-Man 2"/>
+    <div class="pad">
+      <div class="kicker">Outros</div>
+      <h3>The Amazing Spider-Man 2</h3>
+      <p class="meta"><span>Action/Adventure</span><span>•</span><span>Beenox</span></p>
+      <div class="btnrow">
+        <a class="btn" target="_blank" href="https://store.steampowered.com/search/?term=The%20Amazing%20Spider-Man%202">Steam</a>
+      </div>
+      <div class="tag">Vilões clássicos • História expandida</div>
+    </div>
+  </article>
+
+  <!-- Spider-Man (2018) PS4 -->
+  <article class="card fade" data-tags="ps4">
+    <img class="art" src="spiderman111.jpg" alt="Spider-Man PS4"/>
+    <div class="pad">
+      <div class="kicker">PS4/PS5</div>
+      <h3>Spider-Man (2018)</h3>
+      <p class="meta"><span>Action/Adventure</span><span>•</span><span>Insomniac Games</span></p>
+      <div class="btnrow">
+        <a class="btn" target="_blank" href="https://store.playstation.com/pt-br/search/spiderman">PlayStation</a>
+      </div>
+      <div class="tag">Mundo aberto • Combate fluido</div>
+    </div>
+  </article>
+
+  <!-- Spider-Man: Miles Morales (2020) -->
+  <article class="card fade" data-tags="ps4">
+    <img class="art" src="milemiles.jpg" alt="Spider-Man: Miles Morales"/>
+    <div class="pad">
+      <div class="kicker">PS4/PS5</div>
+      <h3>Spider-Man: Miles Morales</h3>
+      <p class="meta"><span>Action/Adventure</span><span>•</span><span>Insomniac Games</span></p>
+      <div class="btnrow">
+        <a class="btn" target="_blank" href="https://store.playstation.com/pt-br/search/spiderman%20miles%20morales">PlayStation</a>
+      </div>
+      <div class="tag">Miles Morales • Novos poderes</div>
+    </div>
+  </article>
+
+  <!-- Marvel’s Spider-Man 2 (2023) PS5 -->
+  <article class="card fade" data-tags="ps5">
+    <img class="art" src="spidermann22.jpg" alt="Marvel’s Spider-Man 2"/>
+    <div class="pad">
+      <div class="kicker">PS5</div>
+      <h3>Marvel’s Spider-Man 2</h3>
+      <p class="meta"><span>Action/Adventure</span><span>•</span><span>Insomniac Games</span></p>
+      <div class="btnrow">
+        <a class="btn" target="_blank" href="https://www.playstation.com/pt-br/games/marvels-spider-man-2/">PlayStation</a>
+      </div>
+      <div class="tag">Peter Parker & Miles Morales • Vilões: Venom, Kraven</div>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="color:var(--muted); padding:20px 0; border-top:1px solid var(--line)">
+    <small>SPIDGAMES — catálogo de fã. Não oficial. Use os botões para acessar as lojas oficiais.</small>
+  </div>
+</footer>
+
+<script>
+  // Data/hora
+  (function(){
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle:'full', timeStyle:'short' });
+    document.getElementById('now').textContent = fmt.format(now);
+  })();
+
+  // IntersectionObserver para revelar itens
+  const io = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});},{threshold:0.18});
+  document.querySelectorAll('.fade').forEach(el=> io.observe(el));
+
+  // Filtro por chips
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(ch => ch.addEventListener('click', ()=>{
+    chips.forEach(c=> c.dataset.active = 'false');
+    ch.dataset.active = 'true';
+    const filter = ch.dataset.filter;
+    document.querySelectorAll('#list .card').forEach(card =>{
+      const show = filter === 'all' || card.dataset.tags.includes(filter);
+      card.style.display = show ? '' : 'none';
+    });
+    ch.scrollIntoView({behavior:'smooth', block:'nearest', inline:'nearest'});
+  }));
+
+  // Efeito sonoro sutil ao focar links
+  function softClick(){ const a=new Audio('https://actions.google.com/sounds/v1/cartoon/pop.ogg'); a.volume=0.15; a.play();}
+  document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mouseenter', softClick, {passive:true}); b.addEventListener('focus', softClick, {passive:true});});
+
+  // Pausar ticker com ESC
+  document.addEventListener('keydown',(ev)=>{if(ev.key==='Escape'){const t=document.querySelector('.ticker-track'); t.style.animationPlayState=(t.style.animationPlayState==='paused')?'running':'paused';}});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Homem-Aranha</title>
+  <link rel="stylesheet" href="">
+</head>
+<body>
+
+<header>
+  <h1 class="logo">HOMEM-ARANHA</h1>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="filmes.html">Filmes</a>
+    <a href="personagens.html">Personagens</a>
+   
+   
+      <a href="https://tecnoblog.net/guias/10-melhores-jogos-do-homem-aranha-lancados-para-consoles-e-pc/">Jogos</a>
+  </nav>
+</header>
+
+<main>
+
+
+  
+
+  <!-- Filmes Live-Action -->
+  <section class="grid-section" id="filmes">
+    <h2 class="gradient">Filmes</h2>
+    <div class="grid-container">
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt0145487/" target="_blank">
+          <img src="spiderman1.jpg" alt="Homem-Aranha (2002)">
+        </a>
+
+        <h3>Homem-Aranha (2002)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt0316654/" target="_blank">
+          <img src="spiderman2.jpg" alt="Homem-Aranha 2 (2004)">
+        </a>
+        <h3>Homem-Aranha 2 (2004)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt0458339/" target="_blank">
+          <img src="spiderman3.jpg" alt="Homem-Aranha 3 (2007)">
+        </a>
+        <h3>Homem-Aranha 3 (2007)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt0948470/" target="_blank">
+          <img src="andrew1.jpg" alt="O Espetacular Homem-Aranha (2012)">
+        </a>
+        <h3>O Espetacular Homem-Aranha (2012)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt1872181/" target="_blank">
+          <img src="andrew2.jpg" alt="O Espetacular Homem-Aranha 2 (2014)">
+        </a>
+        <h3>O Espetacular Homem-Aranha 2 (2014)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt2250912/" target="_blank">
+          <img src="sem volta para casa.jpg" alt="De Volta ao Lar">
+        </a>
+        <h3>De Volta ao Lar (2017)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt6320628/" target="_blank">
+          <img src="longe de casa.jpg" alt="Longe de Casa">
+        </a>
+        <h3>Longe de Casa (2019)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt10872600/" target="_blank">
+          <img src="semvolta.jpg" alt="Sem Volta para Casa">
+        </a>
+        <h3>Sem Volta para Casa (2021)</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animações -->
+  <section class="grid-section" id="animacoes">
+    <h2 class="gradient">Animações</h2>
+    <div class="grid-container">
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt4633694/" target="_blank">
+          <img src="aranmhaverso.jpg" alt="No Aranhaverso">
+        </a>
+        <h3>No Aranhaverso (2018)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt4581576/" target="_blank">
+          <img src="verse.jpg" alt="Spider-Verse 2">
+        </a>
+        <h3>Spider-Verse 2 (2023)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt0262150/" target="_blank">
+          <img src="serie2.jpg" alt="Homem-Aranha 2003">
+        </a>
+        <h3>Homem-Aranha (2003)</h3>
+      </div>
+      <div class="card">
+        <a href="https://www.imdb.com/title/tt0417299/" target="_blank">
+          <img src="serie1.jpg" alt="Homem-Aranha 2017">
+        </a>
+        <h3>Homem-Aranha (2017)</h3>
+      </div>
+    </div>
+  </section>
+
+ 
+</main>
+
+<footer>
+  <p>Portal Homem-Aranha © 2025 - Feito por fãs para fãs</p>
+</footer>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:Arial,sans-serif; background:linear-gradient(135deg,#576cca,#993d3d,#e9ecee); color:#fff; line-height:1.6; background-size:400% 400%; animation: gradientAnimation 15s ease infinite; }
+@keyframes gradientAnimation { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+header { display:flex; justify-content:space-between; align-items:center; padding:15px 40px;  background:linear-gradient(135deg,#687ac7,#993d3d,#15496b); position:sticky; top:0; z-index:1000; }
+header .logo { font-size:1.8em; font-weight:bold; color:#fff; text-shadow:2px 2px 4px #000; }
+header nav a { color:#fff; margin:0 10px; text-decoration:none; font-weight:bold; transition:0.3s; }
+header nav a:hover { color:#1e90ff; text-shadow:0 0 10px #fff; }
+
+@media(max-width:768px){ header{flex-direction:column;padding:20px;} nav a{margin:5px 0;} }
+
+.gradient { font-size:clamp(2rem,5vw,3rem); text-align:center; background:linear-gradient(90deg,#f5f2f2,#6765df,#8b5858); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation:gradientMove 6s linear infinite; margin:2rem 0; }
+@keyframes gradientMove { 0%{background-position:0% center;} 100%{background-position:200% center;} }
+
+.grid-container { display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; padding:1rem; }
+@media(max-width:1200px){ .grid-container{grid-template-columns:repeat(4,1fr);} }
+@media(max-width:992px){ .grid-container{grid-template-columns:repeat(3,1fr);} }
+@media(max-width:768px){ .grid-container{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:480px){ .grid-container{grid-template-columns:1fr;} }
+
+.card { background:#111; border-radius:12px; overflow:hidden; text-align:center; transition: transform 0.3s, box-shadow 0.3s; opacity:0; transform:translateY(30px); }
+.card.show { opacity:1; transform:translateY(0); }
+.card:hover { transform:translateY(-10px); box-shadow:0 0 15px #e6dbdb; }
+.card img { width:100%; display:block; border-bottom:1px solid #222; }
+.card h3 { padding:0.5rem; font-size:1rem; }
+
+footer { text-align:center; padding:1rem; background:#000; color:#888; }
+
+
+.imgavatar {
+  display: block;              /* garante que se comporte como bloco */
+  margin: 20px auto;           /* centraliza horizontalmente */
+  width: 250px;                /* tamanho padrão */
+  height: 260px;
+  border-radius: 50%;          /* deixa circular */
+  border: 6px solid #f8f1f1;   /* borda vermelha */
+  object-fit: cover;           /* ajusta a imagem dentro do círculo */
+  box-shadow: 0 0 15px #1e90ff; /* brilho azul */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ebe8e8, 0 0 40px #1e90ff;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .avatar {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .avatar {
+    width: 110px;
+    height: 110px;
+  }
+}
+</style>
+
+<script>
+// Animação de entrada ao rolar
+const cards = document.querySelectorAll('.card');
+function showCardsOnScroll(){
+  const triggerBottom = window.innerHeight*0.85;
+  cards.forEach(card=>{
+    const cardTop = card.getBoundingClientRect().top;
+    if(cardTop<triggerBottom){card.classList.add('show');}
+    else{card.classList.remove('show');}
+  });
+}
+window.addEventListener('scroll',showCardsOnScroll);
+showCardsOnScroll();
+</script>
+
+</body>
+</html>
